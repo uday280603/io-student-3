@@ -1,0 +1,36 @@
+<div class="card" *ngIf="getAllStudent.length > 0 ; else noData">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr No</th>
+            <th>Full Name</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let stdudent of getAllStudent; let i = index ; trackBy trackByFun">
+            <td>{{ i + 1 }}</td>
+            <td>{{ stdudent.fname }} {{ stdudent.lname }}</td>
+            <td>{{ stdudent.contact }}</td>
+            <td>{{ stdudent.email }}</td>
+            <td>
+              <button mat-raised-button color="primary" (click)="oneditStudent(stdudent)">Edit</button>
+            </td>
+            <td>
+              <button mat-raised-button color="warn" (click)="onRemove(stdudent.stdId)">Remove</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<ng-template #noData>
+  <p class="alert alert-danger">NO  DATA..!</p>
+
+</ng-template>
